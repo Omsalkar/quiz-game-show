@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Quiz Game Show - Test your knowledge, beat the clock and become the quiz champion.">
+
+    <title>Quiz Game Show | Test Your Knowledge</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🏆</span>
+                <span>QUIZ GAME SHOW</span>
+            </div>
+
+            <div class="header-actions">
+                <button id="soundBtn" class="icon-btn" type="button" title="Toggle sound">
+                    🔊
+                </button>
+
+                <button id="themeBtn" class="icon-btn" type="button" title="Toggle theme">
+                    🌙
+                </button>
+            </div>
+        </header>
+
+
+        <!-- HOME SCREEN -->
+        <main id="homeScreen" class="screen active">
+
+            <section class="hero-section">
+
+                <div class="hero-badge">
+                    ⭐ THE ULTIMATE KNOWLEDGE CHALLENGE
+                </div>
+
+                <h1>
+                    THINK FAST.<br>
+                    <span>PLAY SMART.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Challenge your knowledge, beat the clock,
+                    earn points and become the ultimate quiz champion!
+                </p>
+
+                <div class="hero-stats">
+
+                    <div class="stat-card">
+                        <span class="stat-icon">❓</span>
+                        <h3>15</h3>
+                        <p>Questions</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">⏱️</span>
+                        <h3>30s</h3>
+                        <p>Per Question</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">🏆</span>
+                        <h3>Points</h3>
+                        <p>Earn Rewards</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- GAME SETTINGS -->
+            <section class="setup-card">
+
+                <h2>⚡ SET UP YOUR GAME</h2>
+
+                <div class="form-group">
+                    <label for="playerName">Player Name</label>
+
+                    <input
+                        type="text"
+                        id="playerName"
+                        placeholder="Enter your name"
+                        maxlength="20"
+                        autocomplete="off"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="categorySelect">Choose Category</label>
+
+                    <select id="categorySelect">
+                        <option value="All">All Categories</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Science">Science</option>
+                        <option value="Sports">Sports</option>
+                        <option value="General">General Knowledge</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="difficultySelect">Choose Difficulty</label>
+
+                    <select id="difficultySelect">
+                        <option value="All">All Difficulties</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+
+
+                <button id="startGameBtn" class="primary-btn" type="button">
+                    START GAME <span>→</span>
+                </button>
+
+                <p class="setup-note">
+                    🎯 15 questions • 30 seconds each • Earn points
+                </p>
+
+            </section>
+
+
+            <!-- HOME MENU -->
+            <section class="home-menu">
+
+                <button id="leaderboardBtn" class="menu-card" type="button">
+                    <span>🏆</span>
+                    <div>
+                        <h3>Leaderboard</h3>
+                        <p>See the top players</p>
+                    </div>
+                    <span class="menu-arrow">→</span>
+                </button>
+
+
+                <button id="instructionsBtn" class="menu-card" type="button">
+                    <span>📖</span>
+                    <div>
+                        <h3>How to Play</h3>
+                        <p>Learn the game rules</p>
+                    </div>
+                    <span class="menu-arrow">→</span>
+                </button>
+
+            </section>
+
+        </main>
+
+
+        <!-- GAME SCREEN -->
+        <main id="gameScreen" class="screen">
+
+            <section class="game-topbar">
+
+                <button id="homeBtn" class="secondary-btn" type="button">
+                    ← Home
+                </button>
+
+                <div class="player-display">
+                    👤 <span id="currentPlayer">Player</span>
+                </div>
+
+                <div class="score-display">
+                    ⭐ <span id="scoreDisplay">0</span> Points
+                </div>
+
+            </section>
+
+
+            <!-- PROGRESS -->
+            <section class="progress-section">
+
+                <div class="progress-info">
+                    <span id="questionNumber">Question 1 of 15</span>
+                    <span id="progressPercentage">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+
+            </section>
+
+
+            <!-- TIMER -->
+            <section class="timer-section">
+
+                <div class="timer-circle">
+                    <span id="timerDisplay">30</span>
+                </div>
+
+                <p>TIME REMAINING</p>
+
+            </section>
+
+
+            <!-- QUESTION -->
+            <section class="question-card">
+
+                <div class="question-meta">
+
+                    <span id="questionCategory" class="category-badge">
+                        Technology
+                    </span>
+
+                    <span id="questionDifficulty" class="difficulty-badge">
+                        Easy
+                    </span>
+
+                </div>
+
+
+                <h2 id="questionText">
+                    Your question will appear here.
+                </h2>
+
+
+                <div id="optionsContainer" class="options-container">
+
+                    <button class="option-btn" type="button" data-index="0">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">Option A</span>
+                    </button>
+
+                    <button class="option-btn" type="button" data-index="1">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">Option B</span>
+                    </button>
+
+                    <button class="option-btn" type="button" data-index="2">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">Option C</span>
+                    </button>
+
+                    <button class="option-btn" type="button" data-index="3">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">Option D</span>
+                    </button>
+
+                </div>
+
+
+                <!-- ANSWER FEEDBACK -->
+                <div id="answerFeedback" class="answer-feedback" hidden>
+                    <h3 id="feedbackTitle">Correct!</h3>
+                    <p id="feedbackExplanation"></p>
+                </div>
+
+
+                <!-- LIFELINES -->
+                <section class="lifelines-section">
+
+                    <h3>🛟 LIFELINES</h3>
+
+                    <div class="lifelines-container">
+
+                        <button id="fiftyFiftyBtn" class="lifeline-btn" type="button">
+                            <span>½</span>
+                            <small>50:50</small>
+                        </button>
+
+                        <button id="audienceBtn" class="lifeline-btn" type="button">
+                            <span>📊</span>
+                            <small>Audience</small>
+                        </button>
+
+                        <button id="skipBtn" class="lifeline-btn" type="button">
+                            <span>⏭️</span>
+                            <small>Skip</small>
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- NEXT QUESTION -->
+                <button id="nextQuestionBtn" class="primary-btn next-btn" type="button" hidden>
+                    NEXT QUESTION →
+                </button>
+
+            </section>
+
+        </main>
+
+
+        <!-- RESULT SCREEN -->
+        <main id="resultScreen" class="screen">
+
+            <section class="result-card">
+
+                <div class="result-trophy">🏆</div>
+
+                <p class="result-subtitle">GAME COMPLETED</p>
+
+                <h1>WELL PLAYED!</h1>
+
+                <p id="resultPlayerName" class="result-player">
+                    Congratulations, Player!
+                </p>
+
+
+                <div class="final-score-card">
+
+                    <p>YOUR FINAL SCORE</p>
+
+                    <h2 id="finalScore">0</h2>
+
+                    <span>POINTS</span>
+
+                </div>
+
+
+                <div class="result-stats">
+
+                    <div>
+                        <h3 id="correctAnswers">0</h3>
+                        <p>Correct</p>
+                    </div>
+
+                    <div>
+                        <h3 id="wrongAnswers">0</h3>
+                        <p>Incorrect</p>
+                    </div>
+
+                    <div>
+                        <h3 id="accuracy">0%</h3>
+                        <p>Accuracy</p>
+                    </div>
+
+                </div>
+
+
+                <p id="resultMessage" class="result-message">
+                    Great effort!
+                </p>
+
+
+                <button id="playAgainBtn" class="primary-btn" type="button">
+                    PLAY AGAIN ↻
+                </button>
+
+                <button id="resultHomeBtn" class="secondary-btn full-width" type="button">
+                    BACK TO HOME
+                </button>
+
+            </section>
+
+        </main>
+
+
+        <!-- LEADERBOARD SCREEN -->
+        <main id="leaderboardScreen" class="screen">
+
+            <section class="content-card">
+
+                <button id="leaderboardHomeBtn" class="secondary-btn" type="button">
+                    ← Back
+                </button>
+
+                <div class="section-heading">
+                    <span>🏆</span>
+                    <h1>HALL OF CHAMPIONS</h1>
+                    <p>The best players and their highest scores.</p>
+                </div>
+
+
+                <div class="leaderboard-table-wrapper">
+
+                    <table class="leaderboard-table">
+
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="leaderboardBody">
+
+                            <tr>
+                                <td colspan="3">
+                                    No scores available yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- INSTRUCTIONS SCREEN -->
+        <main id="instructionsScreen" class="screen">
+
+            <section class="content-card">
+
+                <button id="instructionsHomeBtn" class="secondary-btn" type="button">
+                    ← Back
+                </button>
+
+                <div class="section-heading">
+                    <span>📖</span>
+                    <h1>HOW TO PLAY</h1>
+                    <p>Understand the rules and become a champion.</p>
+                </div>
+
+
+                <div class="instruction-list">
+
+                    <div class="instruction-item">
+                        <span>1️⃣</span>
+                        <div>
+                            <h3>Choose Your Game</h3>
+                            <p>Enter your name and select a category and difficulty.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-item">
+                        <span>2️⃣</span>
+                        <div>
+                            <h3>Answer Questions</h3>
+                            <p>Choose the correct answer before the 30-second timer ends.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-item">
+                        <span>3️⃣</span>
+                        <div>
+                            <h3>Earn Points</h3>
+                            <p>Correct answers earn points. Incorrect answers do not end your game.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-item">
+                        <span>4️⃣</span>
+                        <div>
+                            <h3>Use Lifelines</h3>
+                            <p>Use 50:50, Ask Audience and Skip when you need help.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-item">
+                        <span>5️⃣</span>
+                        <div>
+                            <h3>Reach the Top</h3>
+                            <p>Complete all 15 questions and check your leaderboard position.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <button id="instructionsStartBtn" class="primary-btn" type="button">
+                    LET'S PLAY! →
+                </button>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>© 2026 Quiz Game Show. Made for curious minds. 🧠</p>
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILES: KEEP THIS ORDER -->
+    <script src="js/questions.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/lifelines.js"></script>
+    <script src="js/game.js"></script>
+
+</body>
+</html>
